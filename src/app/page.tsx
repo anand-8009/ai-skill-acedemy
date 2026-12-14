@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import Image from "next/image";
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
 import { doc, serverTimestamp, setDoc } from "firebase/firestore";
 import { auth, db } from "@/lib/firebase";
@@ -53,7 +54,7 @@ export default function Home() {
 
   return (
     <main>
-      <div className="announcement"><Sparkle /> Varanasi’s home for practical AI learning <span className="announcement-dot">✦</span> New batches opening soon</div>
+      <div className="announcement"><Sparkle /> Varanasi’s home for practical AI learning <span className="announcement-dot">✦</span> New batches opening soon <a href="#courses">Explore courses <span>↗</span></a></div>
       <header className="nav wrap">
         <a className="brand" href="#home" aria-label="AI Skill Academy home"><span className="brand-mark"><Sparkle /></span><span>AI Skill<br/><b>Academy</b></span></a>
         <nav className="nav-links"><a href="#courses">Courses</a><a href="#approach">Our approach</a><a href="#about">About us</a></nav>
@@ -62,18 +63,18 @@ export default function Home() {
 
       <section className="hero wrap" id="home">
         <div className="hero-copy">
-          <div className="eyebrow"><span className="live-dot"/> MADE FOR WHAT’S NEXT · VARANASI, INDIA</div>
+          <div className="eyebrow"><span className="live-dot"/> MADE FOR WHAT’S NEXT <span className="eyebrow-divider">/</span> VARANASI, INDIA</div>
           <h1>Make AI your<br/>new <span className="highlight">superpower<Sparkle className="headline-sparkle"/></span></h1>
-          <p className="hero-lede">Learn the tools changing everything. Build skills that actually matter. Start right here in Varanasi.</p>
+          <p className="hero-lede">The future is already here. Learn the tools, make something real, and put your ideas to work — right here in Varanasi.</p>
           <div className="hero-actions"><button className="button button-dark" onClick={() => setOpen(true)}>Find your course <span>↗</span></button><a className="play-link" href="#approach"><span className="play-icon">▶</span> See how we teach</a></div>
-          <div className="social-proof"><div className="avatar-stack"><span>R</span><span>A</span><span>S</span><span>+</span></div><div><div className="stars">★★★★★</div><p>Curious minds, building what’s next</p></div></div>
+          <div className="hero-benefits"><span><i>✓</i> Beginner friendly</span><span><i>✓</i> Learn by doing</span></div>
         </div>
-        <div className="hero-art" aria-label="Illustration of a student exploring artificial intelligence">
-          <div className="art-grid"/><div className="orbit orbit-one"/><div className="orbit orbit-two"/>
-          <div className="sun-disc"/><div className="hero-note note-top"><span className="note-icon">✦</span><span><b>Learn by doing</b><small>Real projects. Real skills.</small></span></div>
+        <div className="hero-art" aria-label="Students collaborating on an AI project">
+          <Image className="hero-image" src="/images/ai-learning-studio.png" alt="Two students learning together around a laptop in a bright studio" fill sizes="(max-width: 600px) 100vw, 55vw" priority />
+          <div className="hero-photo-shade" />
+          <div className="photo-label"><span className="photo-label-mark"><Sparkle /></span><span><b>Curiosity, meet possibility.</b><small>Practical AI learning in Varanasi</small></span></div>
+          <div className="photo-sticker"><span>✳</span><b>Make it<br/>real.</b></div>
           <div className="hero-note note-bottom"><span className="note-icon note-purple">↗</span><span><b>Your AI era starts here</b><small>One skill at a time.</small></span></div>
-          <div className="person"><div className="hair"/><div className="head"><div className="face-eye eye-left"/><div className="face-eye eye-right"/><div className="smile"/></div><div className="neck"/><div className="body"><div className="shirt-seam"/></div><div className="arm arm-left"/><div className="arm arm-right"/><div className="laptop"><span>✳</span></div></div>
-          <span className="floating-star star-a">✳</span><span className="floating-star star-b">✦</span><span className="floating-star star-c">✧</span><div className="art-caption">A little curiosity<br/>goes a long way.</div>
         </div>
         <a className="scroll-cue" href="#courses"><span>↓</span> SCROLL TO EXPLORE</a>
       </section>
